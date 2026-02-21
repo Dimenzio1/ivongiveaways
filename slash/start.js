@@ -2,6 +2,7 @@ const Discord = require("discord.js")
 const {  ApplicationCommandOptionType, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require("discord.js");
 const messages = require("../utils/message");
 const ms = require("ms")
+const { hasGiveawayPermission } = require('../utils/giveawayUtils');
 module.exports = {
   name: 'start',
   description: '🎉 Start a giveaway',
@@ -60,7 +61,7 @@ module.exports = {
   run: async (client, interaction) => {
 
     // If the member doesn't have enough permissions
-    if (!interaction.member.permissions.has('MANAGE_MESSAGES') && !interaction.member.roles.cache.some((r) => r.name === "Giveaways")) {
+    if (!hasGiveawayPermission(interaction.member)) {
       return interaction.reply({
         content: ':x: You need to have the manage messages permissions to start giveaways.',
         ephemeral: true
